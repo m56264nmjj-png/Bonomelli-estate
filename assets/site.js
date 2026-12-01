@@ -67,6 +67,29 @@
   });
 
 
+  /* Misurazione degli annunci (pixel pubblicitario).
+     SPENTA: finché ADS_PIXEL è vuoto non compare nessun avviso e non parte nessuna chiamata.
+     Regole: si carica solo dopo il sì del visitatore; mai nelle pagine dell'Atelier; mai sul dispositivo di Brenda;
+     registra un solo evento, quando il modulo dei contatti è stato inviato con successo; non trasmette il contenuto della richiesta. */
+  var ADS_PIXEL='';            /* identificativo del pixel: da incollare quando Brenda decide di attivarlo */
+  function adsCarica(){ /* qui va il codice base ufficiale del pixel, così com'è nella console degli annunci */ }
+  var adsFuori=/(^|\/)(atelier|private-atelier)\.html/.test(location.pathname);
+  function adsScelta(){try{return localStorage.getItem('be-ads')}catch(e){return null}}
+  function adsSi(){return !!ADS_PIXEL&&!adsFuori&&adsScelta()==='1'}
+  function adsLead(){if(adsSi()&&typeof window.oaiq==='function'){try{window.oaiq('measure','lead_created',{type:'customer_action'})}catch(e){}}}
+  (function(){
+    if(!ADS_PIXEL||adsFuori)return;
+    try{if(localStorage.getItem('be-noconto')==='1')return}catch(e){return}
+    if(adsScelta()==='1'){adsCarica();return}
+    if(adsScelta()==='0')return;
+    var en=root.lang==='en',b=document.createElement('div');
+    b.className='ads-avviso';b.setAttribute('role','dialog');b.setAttribute('aria-label',en?'Advertising measurement':'Misurazione degli annunci');
+    b.innerHTML='<p>'+(en?'We would like to measure whether our advertising works. Nothing is activated without your consent. ':'Vorremmo misurare se la nostra pubblicità funziona. Senza il vostro consenso non si attiva nulla. ')+
+      '<a href="'+BASE+(en?'en/privacy.html':'privacy.html')+'">'+(en?'Details':'Dettagli')+'</a></p><div><button type="button" data-ads="0">'+(en?'Decline':'Rifiuto')+'</button><button type="button" data-ads="1">'+(en?'Accept':'Accetto')+'</button></div>';
+    b.addEventListener('click',function(e){var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-ads');if(v===null||v===undefined)return;
+      try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1')adsCarica()});
+    document.body.appendChild(b);
+  })();
   /* enquiry form -> funzione sul server (nessuna chiave nel sito) */
   var MODULO='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/modulo-contatti';
   /* mobile menu */
@@ -87,7 +110,7 @@
     var data={nome:v('f-nome'),email:v('f-email'),telefono:v('f-tel')||null,paese:v('f-paese')||null,tipo:v('f-tipo'),profilo:v('f-profilo')||null,progetto:v('f-progetto')||null,canale_preferito:v('f-canale')||null,fonte:v('f-fonte')||null,messaggio:v('f-msg')||null,lingua:root.lang==='en'?'en':'it',consenso_privacy:true};
     btn.disabled=true;st.textContent=T('Invio in corso…','Sending…');
     fetch(MODULO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-    .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();st.classList.add('ok');st.textContent=T('Grazie. La vostra richiesta è arrivata allo studio: vi risponderemo personalmente.','Thank you. Your enquiry has reached the studio: we will reply to you personally.')})
+    .then(function(r){if(!r.ok)throw new Error(r.status);adsLead();form.reset();st.classList.add('ok');st.textContent=T('Grazie. La vostra richiesta è arrivata allo studio: vi risponderemo personalmente.','Thank you. Your enquiry has reached the studio: we will reply to you personally.')})
     .catch(function(){st.classList.add('err');st.textContent=T('Non è stato possibile inviare la richiesta. Scrivete a studio@bonomelliestate.it o su WhatsApp al +39 375 145 8440.','Your enquiry could not be sent. Please write to studio@bonomelliestate.it or on WhatsApp at +39 375 145 8440.')})
     .finally(function(){btn.disabled=false});
   });
