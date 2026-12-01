@@ -82,23 +82,26 @@
   var adsFuori=/(^|\/)(atelier|private-atelier)\.html/.test(location.pathname);
   var adsCampi=!!document.querySelector('form,input,textarea,select');   /* pagina con campi: niente pixel */
   function adsScelta(){try{return localStorage.getItem('be-ads')}catch(e){return null}}
+  /* riferimento dell'annuncio (oppref): se chi ha accettato arriva su una pagina senza pixel, lo si porta fino alla pagina «Grazie». Mai salvato senza consenso. */
+  var adsRef=(location.search.match(/[?&]oppref=([A-Za-z0-9._~-]{1,200})(?:&|$)/)||[])[1]||'';
+  function adsTieniRef(){if(adsRef&&adsCampi){try{sessionStorage.setItem('be-oppref',adsRef)}catch(e){}}}
   function adsSi(){return !!ADS_PIXEL&&!adsFuori&&adsScelta()==='1'}
   /* dopo un invio riuscito: chi ha accettato va alla pagina «Grazie»; gli altri restano dove sono */
-  function adsLead(){if(!adsSi())return false;try{sessionStorage.setItem('be-lead','1')}catch(e){return false}location.href=BASE+(root.lang==='en'?'en/thank-you.html':'grazie.html');return true}
+  function adsLead(){if(!adsSi())return false;try{sessionStorage.setItem('be-lead','1')}catch(e){return false}var rf='';try{rf=sessionStorage.getItem('be-oppref')||'';sessionStorage.removeItem('be-oppref')}catch(e){}location.href=BASE+(root.lang==='en'?'en/thank-you.html':'grazie.html')+(/^[A-Za-z0-9._~-]{1,200}$/.test(rf)?'?oppref='+rf:'');return true}
   (function(){
     if(!ADS_PIXEL||adsFuori)return;
     try{if(localStorage.getItem('be-noconto')==='1')return}catch(e){return}
-    if(adsScelta()==='1'){if(!adsCampi){adsCarica();try{if(sessionStorage.getItem('be-lead')==='1'){sessionStorage.removeItem('be-lead');window.oaiq('measure','lead_created',{type:'customer_action'})}}catch(e){}}return}
+    if(adsScelta()==='1'){adsTieniRef();if(!adsCampi){adsCarica();try{if(sessionStorage.getItem('be-lead')==='1'){sessionStorage.removeItem('be-lead');window.oaiq('measure','lead_created',{type:'customer_action'})}}catch(e){}}return}
     if(adsScelta()==='0')return;
     var en=root.lang==='en',b=document.createElement('div');
     b.className='ads-avviso';b.setAttribute('role','dialog');b.setAttribute('aria-label',en?'Advertising measurement':'Misurazione degli annunci');
     b.innerHTML='<p>'+(en?'We would like to measure whether our advertising works. Nothing is activated without your consent. ':'Vorremmo misurare se la nostra pubblicità funziona. Senza il vostro consenso non si attiva nulla. ')+
       '<a href="'+BASE+(en?'en/privacy.html':'privacy.html')+'">'+(en?'Details':'Dettagli')+'</a></p><div><button type="button" data-ads="0">'+(en?'Decline':'Rifiuto')+'</button><button type="button" data-ads="1">'+(en?'Accept':'Accetto')+'</button></div>';
     b.addEventListener('click',function(e){var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-ads');if(v===null||v===undefined)return;
-      try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1'&&!adsCampi)adsCarica()});
+      try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1'){adsTieniRef();if(!adsCampi)adsCarica()}});
     document.body.appendChild(b);
   })();
-  (function(){var r=document.querySelectorAll('[data-ads-cambia]');for(var i=0;i<r.length;i++)r[i].addEventListener('click',function(){try{localStorage.removeItem('be-ads')}catch(e){}location.reload()})})();
+  (function(){var r=document.querySelectorAll('[data-ads-cambia]');for(var i=0;i<r.length;i++)r[i].addEventListener('click',function(){try{localStorage.removeItem('be-ads');sessionStorage.removeItem('be-lead');sessionStorage.removeItem('be-oppref')}catch(e){}location.reload()})})();
   /* enquiry form -> funzione sul server (nessuna chiave nel sito) */
   var MODULO='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/modulo-contatti';
   /* mobile menu */
