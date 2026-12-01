@@ -71,8 +71,12 @@
      SPENTA: finché ADS_PIXEL è vuoto non compare nessun avviso e non parte nessuna chiamata.
      Regole: si carica solo dopo il sì del visitatore; mai nelle pagine dell'Atelier; mai sul dispositivo di Brenda;
      registra un solo evento, quando il modulo dei contatti è stato inviato con successo; non trasmette il contenuto della richiesta. */
-  var ADS_PIXEL='';            /* identificativo del pixel: da incollare quando Brenda decide di attivarlo */
-  function adsCarica(){ /* qui va il codice base ufficiale del pixel, così com'è nella console degli annunci */ }
+  var ADS_PIXEL='C2cD3UKGoQbifkeTJwkLXN';   /* identificativo pubblico del pixel (annunci su ChatGPT) */
+  function adsCarica(){ /* codice base ufficiale del pixel, come lo dà la console degli annunci */
+    !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+    window.oaiq("init",{pixelId:ADS_PIXEL,debug:/[?&]ads-prova=1/.test(location.search)});
+    try{var r=document.getElementById('ads-revoca');if(r)r.hidden=false}catch(e){}
+  }
   var adsFuori=/(^|\/)(atelier|private-atelier)\.html/.test(location.pathname);
   function adsScelta(){try{return localStorage.getItem('be-ads')}catch(e){return null}}
   function adsSi(){return !!ADS_PIXEL&&!adsFuori&&adsScelta()==='1'}
@@ -90,6 +94,7 @@
       try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1')adsCarica()});
     document.body.appendChild(b);
   })();
+  (function(){var r=document.querySelectorAll('[data-ads-cambia]');for(var i=0;i<r.length;i++)r[i].addEventListener('click',function(){try{localStorage.removeItem('be-ads')}catch(e){}location.reload()})})();
   /* enquiry form -> funzione sul server (nessuna chiave nel sito) */
   var MODULO='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/modulo-contatti';
   /* mobile menu */
