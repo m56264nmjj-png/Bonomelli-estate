@@ -70,9 +70,9 @@ PAGES = {
     },
     "serra-dei-sogni.html": {
         "en": "dream-greenhouse.html",
-        "it_title": "Serra in ferro e vetro su misura · Serra dei Sogni, orangerie ad archi · Bonomelli Estate",
+        "it_title": "Serra su commissione in ferro e vetro · Orangerie su misura · Serra dei Sogni · Bonomelli Estate",
         "en_title": "Bespoke iron and glass orangery from Italy · The Dream Greenhouse · Bonomelli Estate",
-        "it_desc": "La Serra dei Sogni: galleria vetrata ad archi in ferro e vetro con pavimento a mosaico di ciottoli Via Florae, in quattro fiori: glicine, giglio, ortensia, girasole.",
+        "it_desc": "Serra e orangerie in ferro e vetro su commissione: la Serra dei Sogni, galleria vetrata ad archi su misura con pavimento a mosaico Via Florae, in quattro fiori.",
         "en_desc": "The Dream Greenhouse: an arched iron and glass garden gallery with a Via Florae pebble mosaic floor, in four flowers: wisteria, white lily, hydrangea, sunflower.",
     },
     "arredi.html": {
