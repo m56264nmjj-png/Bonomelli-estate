@@ -201,6 +201,13 @@ PAGES = {
         "it_desc": "Scrivete allo studio Bonomelli Estate: consulenza privata, dossier riservato, collaborazioni. studio@bonomelliestate.it · +39 375 145 8440.",
         "en_desc": "Write to the Bonomelli Estate studio: private consultation, private dossier, collaborations. studio@bonomelliestate.it · +39 375 145 8440.",
     },
+    "grazie.html": {
+        "en": "thank-you.html",
+        "it_title": "Grazie · Bonomelli Estate",
+        "en_title": "Thank you · Bonomelli Estate",
+        "it_desc": "La vostra richiesta è arrivata allo studio Bonomelli Estate.",
+        "en_desc": "Your enquiry has reached the Bonomelli Estate studio.",
+    },
     "privacy.html": {
         "en": "privacy.html",
         "it_title": "Privacy e cookie · Bonomelli Estate",
