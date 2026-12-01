@@ -95,7 +95,7 @@
     if(adsScelta()==='0')return;
     var en=root.lang==='en',b=document.createElement('div');
     b.className='ads-avviso';b.setAttribute('role','dialog');b.setAttribute('aria-label',en?'Advertising measurement':'Misurazione degli annunci');
-    b.innerHTML='<p>'+(en?'We would like to measure whether our advertising works. Nothing is activated without your consent. ':'Vorremmo misurare se la nostra pubblicità funziona. Senza il vostro consenso non si attiva nulla. ')+
+    b.innerHTML='<p>'+(en?'We would like to measure whether our advertising works, using a tool provided by OpenAI. Nothing is activated without your consent. ':'Vorremmo misurare se la nostra pubblicità funziona, con uno strumento di OpenAI. Senza il vostro consenso non si attiva nulla. ')+
       '<a href="'+BASE+(en?'en/privacy.html':'privacy.html')+'">'+(en?'Details':'Dettagli')+'</a></p><div><button type="button" data-ads="0">'+(en?'Decline':'Rifiuto')+'</button><button type="button" data-ads="1">'+(en?'Accept':'Accetto')+'</button></div>';
     b.addEventListener('click',function(e){var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-ads');if(v===null||v===undefined)return;
       try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1'){adsTieniRef();if(!adsCampi)adsCarica()}});
