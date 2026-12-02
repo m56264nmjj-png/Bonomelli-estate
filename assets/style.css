@@ -392,3 +392,6 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,60px);l
 .op-motto{font-family:var(--display);font-size:clamp(11px,1.15vw,14px);line-height:1;letter-spacing:.5em;padding-left:.5em;color:#ecd9a8;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7);margin:-14px 0 -10px;text-align:center;animation:rise 1.4s 1.5s both}
 footer .wrap.motto{justify-content:center;padding-bottom:22px}
 footer .motto span{font-family:var(--display);font-size:12px;letter-spacing:.5em;padding-left:.5em;color:var(--bronze)}
+/* stemma: il monogramma di Brenda sopra il motto, come un sigillo */
+footer .wrap.motto{flex-direction:column;align-items:center;gap:14px}
+footer .motto img{width:72px;height:72px;display:block}
