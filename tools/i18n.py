@@ -246,6 +246,7 @@ ATTR_EN = {
     "Principale": "Main",
     "Lingua": "Language",
     "Galleria": "Gallery",
+    "LAPISILVA dentro SPECOLA, la stanza rotonda in pietra con cupola di vetro: pavimento in rovere con listelli di pietra naturale e linee di luce": "LAPISILVA inside SPECOLA, the round stone room with a glass dome: an oak floor with natural stone strips and lines of light",
     "Finitura": "Finish",
     "LAPISILVA, listelli di marmo rosato in finitura opaca e lucida": "LAPISILVA, pink marble strips in honed and polished finish",
     "LAPISILVA, pavimento in legno e marmo rosato con e senza linee di luce": "LAPISILVA, a wood and pink marble floor with and without lines of light",
