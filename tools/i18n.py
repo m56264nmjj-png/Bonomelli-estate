@@ -260,6 +260,7 @@ ATTR_EN = {
     "Principale": "Main",
     "Lingua": "Language",
     "Galleria": "Gallery",
+    "L’interno di SPECOLA: panca curva in pietra, tavolo rotondo e cupola di vetro": "The interior of SPECOLA: a curved stone bench, a round table and the glass dome",
     "SPECOLA, osservatorio rotondo in pietra con cupola di vetro, al tramonto": "SPECOLA, a round stone observatory with a glass dome, at sunset",
     "L’interno di SPECOLA con il pavimento LAPISILVA a raggi, in travertino": "The interior of SPECOLA with the LAPISILVA floor in a ray pattern, in travertine",
     "L’interno di SPECOLA con il pavimento LAPISILVA ad anelli, in marmo rosato": "The interior of SPECOLA with the LAPISILVA floor in rings, in pink marble",
