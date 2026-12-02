@@ -68,6 +68,13 @@ PAGES = {
         "it_desc": "Pavilion Air Frais: rotonda colonnata tra ortensie e lavanda, in pietra naturale (travertino o breccia sarda), ferro battuto a mano e vetro temperato.",
         "en_desc": "Pavilion Air Frais: a colonnaded rotunda among hydrangeas and lavender, in natural stone (travertine or Sardinian breccia), hand-forged iron and tempered glass.",
     },
+    "specola.html": {
+        "en": "specola.html",
+        "it_title": "SPECOLA, osservatorio in pietra con cupola di vetro per il giardino · Bonomelli Estate",
+        "en_title": "SPECOLA, a stone observatory with a glass dome for the garden · Bonomelli Estate",
+        "it_desc": "SPECOLA: una stanza rotonda in pietra con cupola di ferro e vetro. Un rifugio privato nel giardino, per guardare il paesaggio e il cielo. Con il pavimento LAPISILVA.",
+        "en_desc": "SPECOLA: a round stone room with an iron and glass dome. A private retreat in the garden, for looking at the landscape and the sky. With the LAPISILVA floor.",
+    },
     "serra-dei-sogni.html": {
         "en": "dream-greenhouse.html",
         "it_title": "Serra su commissione in ferro e vetro · Orangerie su misura · Serra dei Sogni · Bonomelli Estate",
@@ -253,6 +260,9 @@ ATTR_EN = {
     "Principale": "Main",
     "Lingua": "Language",
     "Galleria": "Gallery",
+    "SPECOLA, osservatorio rotondo in pietra con cupola di vetro, al tramonto": "SPECOLA, a round stone observatory with a glass dome, at sunset",
+    "L’interno di SPECOLA con il pavimento LAPISILVA a raggi, in travertino": "The interior of SPECOLA with the LAPISILVA floor in a ray pattern, in travertine",
+    "L’interno di SPECOLA con il pavimento LAPISILVA ad anelli, in marmo rosato": "The interior of SPECOLA with the LAPISILVA floor in rings, in pink marble",
     "LAPISILVA, pavimento in legno con listelli di travertino a raggi dentro SPECOLA": "LAPISILVA, a wooden floor with travertine strips in a ray pattern inside SPECOLA",
     "Via Florae, pavimento a mosaico di ciottoli della Serra dei Sogni": "Via Florae, the pebble mosaic floor of the Dream Greenhouse",
     "Posa": "Layout",
@@ -321,7 +331,7 @@ ATTR_EN = {
 
 # Nomi propri: uguali nelle due lingue.
 SAME = {
-    "SAXUM", "CULLAE", "ONDUUM", "AETHER", "AETERNUM", "HORTUS", "LYMPHA", "Bonomelli Estate", "AIR FRAIS", "BONOMELLI", "CAELO",
+    "SAXUM", "CULLAE", "ONDUUM", "AETHER", "AETERNUM", "HORTUS", "LYMPHA", "SPECOLA", "Bonomelli Estate", "AIR FRAIS", "BONOMELLI", "CAELO",
     "D’HIER", "FORESTIER", "MAGNOLIA", "ROME", "Pavilion Bonomelli", "Pavilion Caelo",
     "Pavilion Magnolia", "Pavilion Air Frais", "Pavilion D’Hier", "Pavilion Forestier",
     "Pavilion Rome", "",

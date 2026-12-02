@@ -90,6 +90,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/pavilion-airfrais.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bonomelliestate.com/en/pavilion-airfrais.html"/>
   </url>
+  <url><loc>https://bonomelliestate.com/specola.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bonomelliestate.com/specola.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/specola.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bonomelliestate.com/en/specola.html"/>
+  </url>
+  <url><loc>https://bonomelliestate.com/en/specola.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bonomelliestate.com/specola.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/specola.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bonomelliestate.com/en/specola.html"/>
+  </url>
   <url><loc>https://bonomelliestate.com/serra-dei-sogni.html</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://bonomelliestate.com/serra-dei-sogni.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/dream-greenhouse.html"/>
