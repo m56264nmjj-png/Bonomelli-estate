@@ -68,6 +68,13 @@ PAGES = {
         "it_desc": "Pavilion Air Frais: rotonda colonnata tra ortensie e lavanda, in pietra naturale (travertino o breccia sarda), ferro battuto a mano e vetro temperato.",
         "en_desc": "Pavilion Air Frais: a colonnaded rotunda among hydrangeas and lavender, in natural stone (travertine or Sardinian breccia), hand-forged iron and tempered glass.",
     },
+    "specola.html": {
+        "en": "specola.html",
+        "it_title": "SPECOLA, osservatorio in pietra con cupola di vetro per il giardino · Bonomelli Estate",
+        "en_title": "SPECOLA, a stone observatory with a glass dome for the garden · Bonomelli Estate",
+        "it_desc": "SPECOLA: una stanza rotonda in pietra con cupola di ferro e vetro. Un rifugio privato nel giardino, per guardare il paesaggio e il cielo. Con il pavimento LAPISILVA.",
+        "en_desc": "SPECOLA: a round stone room with an iron and glass dome. A private retreat in the garden, for looking at the landscape and the sky. With the LAPISILVA floor.",
+    },
     "serra-dei-sogni.html": {
         "en": "dream-greenhouse.html",
         "it_title": "Serra su commissione in ferro e vetro · Orangerie su misura · Serra dei Sogni · Bonomelli Estate",
@@ -144,6 +151,13 @@ PAGES = {
         "en_title": "AETERNUM, a travertine armchair · Bonomelli Estate",
         "it_desc": "AETERNUM: poltrona scolpita in un unico blocco di travertino, con una fioriera nascosta dietro la seduta e il nome inciso e dorato. Per giardini e parchi.",
         "en_desc": "AETERNUM: an armchair carved from a single block of travertine, with a planter hidden behind the seat and a carved, gilded name. For gardens and parks.",
+    },
+    "pavimenti.html": {
+        "en": "floors.html",
+        "it_title": "Pavimenti d’autore in legno e pietra naturale · PAVIMENTA · Bonomelli Estate",
+        "en_title": "Signature floors in wood and natural stone · PAVIMENTA · Bonomelli Estate",
+        "it_desc": "PAVIMENTA: i pavimenti di Bonomelli Estate. LAPISILVA, in legno e pietra naturale su misura, e Via Florae, il mosaico di ciottoli della Serra dei Sogni.",
+        "en_desc": "PAVIMENTA: the floors of Bonomelli Estate. LAPISILVA, bespoke wood and natural stone, and Via Florae, the pebble mosaic of the Dream Greenhouse.",
     },
     "lapisilva.html": {
         "en": "lapisilva.html",
@@ -246,6 +260,12 @@ ATTR_EN = {
     "Principale": "Main",
     "Lingua": "Language",
     "Galleria": "Gallery",
+    "L’interno di SPECOLA: panca curva in pietra, tavolo rotondo e cupola di vetro": "The interior of SPECOLA: a curved stone bench, a round table and the glass dome",
+    "SPECOLA, osservatorio rotondo in pietra con cupola di vetro, al tramonto": "SPECOLA, a round stone observatory with a glass dome, at sunset",
+    "L’interno di SPECOLA con il pavimento LAPISILVA a raggi, in travertino": "The interior of SPECOLA with the LAPISILVA floor in a ray pattern, in travertine",
+    "L’interno di SPECOLA con il pavimento LAPISILVA ad anelli, in marmo rosato": "The interior of SPECOLA with the LAPISILVA floor in rings, in pink marble",
+    "LAPISILVA, pavimento in legno con listelli di travertino a raggi dentro SPECOLA": "LAPISILVA, a wooden floor with travertine strips in a ray pattern inside SPECOLA",
+    "Via Florae, pavimento a mosaico di ciottoli della Serra dei Sogni": "Via Florae, the pebble mosaic floor of the Dream Greenhouse",
     "Posa": "Layout",
     "Pietra": "Stone",
     "Legno": "Wood",
@@ -312,7 +332,7 @@ ATTR_EN = {
 
 # Nomi propri: uguali nelle due lingue.
 SAME = {
-    "SAXUM", "CULLAE", "ONDUUM", "AETHER", "AETERNUM", "HORTUS", "LYMPHA", "Bonomelli Estate", "AIR FRAIS", "BONOMELLI", "CAELO",
+    "SAXUM", "CULLAE", "ONDUUM", "AETHER", "AETERNUM", "HORTUS", "LYMPHA", "SPECOLA", "Bonomelli Estate", "AIR FRAIS", "BONOMELLI", "CAELO",
     "D’HIER", "FORESTIER", "MAGNOLIA", "ROME", "Pavilion Bonomelli", "Pavilion Caelo",
     "Pavilion Magnolia", "Pavilion Air Frais", "Pavilion D’Hier", "Pavilion Forestier",
     "Pavilion Rome", "",
