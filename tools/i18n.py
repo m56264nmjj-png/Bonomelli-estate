@@ -145,6 +145,13 @@ PAGES = {
         "it_desc": "AETERNUM: poltrona scolpita in un unico blocco di travertino, con una fioriera nascosta dietro la seduta e il nome inciso e dorato. Per giardini e parchi.",
         "en_desc": "AETERNUM: an armchair carved from a single block of travertine, with a planter hidden behind the seat and a carved, gilded name. For gardens and parks.",
     },
+    "pavimenti.html": {
+        "en": "floors.html",
+        "it_title": "Pavimenti d’autore in legno e pietra naturale · PAVIMENTA · Bonomelli Estate",
+        "en_title": "Signature floors in wood and natural stone · PAVIMENTA · Bonomelli Estate",
+        "it_desc": "PAVIMENTA: i pavimenti di Bonomelli Estate. LAPISILVA, in legno e pietra naturale su misura, e Via Florae, il mosaico di ciottoli della Serra dei Sogni.",
+        "en_desc": "PAVIMENTA: the floors of Bonomelli Estate. LAPISILVA, bespoke wood and natural stone, and Via Florae, the pebble mosaic of the Dream Greenhouse.",
+    },
     "lapisilva.html": {
         "en": "lapisilva.html",
         "it_title": "LAPISILVA, pavimento in legno e pietra naturale su misura · Bonomelli Estate",
@@ -246,6 +253,8 @@ ATTR_EN = {
     "Principale": "Main",
     "Lingua": "Language",
     "Galleria": "Gallery",
+    "LAPISILVA, pavimento in legno con listelli di travertino a raggi dentro SPECOLA": "LAPISILVA, a wooden floor with travertine strips in a ray pattern inside SPECOLA",
+    "Via Florae, pavimento a mosaico di ciottoli della Serra dei Sogni": "Via Florae, the pebble mosaic floor of the Dream Greenhouse",
     "Posa": "Layout",
     "Pietra": "Stone",
     "Legno": "Wood",
