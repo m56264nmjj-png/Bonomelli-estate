@@ -190,9 +190,9 @@
     bt.forEach(function(b){ims.forEach(function(im){(new Image()).src=u(b.dataset.pietra,im.dataset.vista)});
       b.addEventListener('click',function(){bt.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
         ims.forEach(function(im){var s=u(b.dataset.pietra,im.dataset.vista);im.style.transition='opacity .25s';im.style.opacity='.35';var n=new Image();n.onload=function(){im.src=s;im.style.opacity='1'};n.src=s})})})})();
-  (function(){var bl=document.querySelectorAll('#lp-luce button'),im=document.getElementById('lp-img3');if(!bl.length||!im)return;
-    bl.forEach(function(b){var s=BASE+'img/lapisilva-luce-'+b.dataset.luce+'.webp';(new Image()).src=s;
-      b.addEventListener('click',function(){bl.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});im.src=s})})})();
+  document.querySelectorAll('#lapisilva .lp-sw').forEach(function(g){var im=document.getElementById(g.getAttribute('data-per')),bl=g.querySelectorAll('button');if(!im)return;
+    bl.forEach(function(b){var s=BASE+'img/'+b.dataset.img;(new Image()).src=s;
+      b.addEventListener('click',function(){bl.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});im.src=s})})});
   var tabs=document.querySelectorAll('#serra .variants button');
   var p=[document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')];
   var parts=['galleria','alto','dettaglio'];
