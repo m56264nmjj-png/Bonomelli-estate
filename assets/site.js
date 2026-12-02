@@ -101,7 +101,10 @@
       try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1'){adsTieniRef();if(!adsCampi)adsCarica()}});
     document.body.appendChild(b);
   })();
-  (function(){var r=document.querySelectorAll('[data-ads-cambia]');for(var i=0;i<r.length;i++)r[i].addEventListener('click',function(){try{localStorage.removeItem('be-ads');sessionStorage.removeItem('be-lead');sessionStorage.removeItem('be-oppref')}catch(e){}location.reload()})})();
+  (function(){var r=document.querySelectorAll('[data-ads-cambia]');for(var i=0;i<r.length;i++)r[i].addEventListener('click',function(){try{localStorage.removeItem('be-ads');sessionStorage.removeItem('be-lead');sessionStorage.removeItem('be-oppref')}catch(e){}
+      /* revoca: si cancella anche il riferimento che il pixel ha salvato nel browser (cookie __obref) */
+      try{var h=location.hostname.replace(/^www\./,''),sc='__obref=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';document.cookie=sc;document.cookie=sc+'; domain='+h;document.cookie=sc+'; domain=.'+h}catch(e){}
+      location.reload()})})();
   /* enquiry form -> funzione sul server (nessuna chiave nel sito) */
   var MODULO='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/modulo-contatti';
   /* mobile menu */
