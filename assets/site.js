@@ -185,14 +185,16 @@
     document.getElementById('c-note').textContent=cnote[v][root.lang==='en'?1:0];
   })});
   /* pavimento su misura: si sceglie la pietra, cambia solo l'immagine del listello (stessa stanza, stessa vista) */
-  (function(){var bt=document.querySelectorAll('#lapisilva .variants button[data-pietra]'),ims=document.querySelectorAll('#lapisilva img[data-vista]');if(!bt.length||!ims.length)return;
-    var u=function(p,v){return BASE+'img/lapisilva-'+p+'-'+v+'.webp'};
-    bt.forEach(function(b){ims.forEach(function(im){(new Image()).src=u(b.dataset.pietra,im.dataset.vista)});
-      b.addEventListener('click',function(){bt.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-        ims.forEach(function(im){var s=u(b.dataset.pietra,im.dataset.vista);im.style.transition='opacity .25s';im.style.opacity='.35';var n=new Image();n.onload=function(){im.src=s;im.style.opacity='1'};n.src=s})})})})();
-  document.querySelectorAll('#lapisilva .lp-sw').forEach(function(g){var im=document.getElementById(g.getAttribute('data-per')),bl=g.querySelectorAll('button');if(!im)return;
-    bl.forEach(function(b){var s=BASE+'img/'+b.dataset.img;(new Image()).src=s;
-      b.addEventListener('click',function(){bl.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});im.src=s})})});
+  (function(){var im=document.getElementById('lp-img'),box=document.getElementById('lapisilva');if(!im||!box)return;
+    var st={posa:'sparsi',pietra:'travertino',legno:'rovere'};
+    function sel(a,v){box.querySelectorAll('button[data-'+a+']').forEach(function(x){x.setAttribute('aria-selected',x.getAttribute('data-'+a)===v?'true':'false')})}
+    function mostra(){var u=BASE+'img/lapisilva-'+st.posa+'-'+(st.legno!=='rovere'?st.legno:st.pietra)+'.webp';
+      im.style.transition='opacity .25s';im.style.opacity='.35';var n=new Image();n.onload=function(){im.src=u;im.style.opacity='1'};n.src=u}
+    ['posa','pietra','legno'].forEach(function(a){box.querySelectorAll('button[data-'+a+']').forEach(function(b){b.addEventListener('click',function(){
+      st[a]=b.getAttribute('data-'+a);
+      if(a==='pietra'&&st.pietra!=='travertino')st.legno='rovere';
+      if(a==='legno'&&st.legno!=='rovere')st.pietra='travertino';
+      sel('posa',st.posa);sel('pietra',st.pietra);sel('legno',st.legno);mostra()})})})})();
   var tabs=document.querySelectorAll('#serra .variants button');
   var p=[document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')];
   var parts=['galleria','alto','dettaglio'];
