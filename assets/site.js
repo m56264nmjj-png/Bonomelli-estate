@@ -84,10 +84,16 @@
   function adsScelta(){try{return localStorage.getItem('be-ads')}catch(e){return null}}
   /* riferimento dell'annuncio (oppref): se chi ha accettato arriva su una pagina senza pixel, lo si porta fino alla pagina «Grazie». Mai salvato senza consenso. */
   var adsRef=(location.search.match(/[?&]oppref=([A-Za-z0-9._~-]{1,200})(?:&|$)/)||[])[1]||'';
-  function adsTieniRef(){if(adsRef&&adsCampi){try{sessionStorage.setItem('be-oppref',adsRef)}catch(e){}}}
+  function adsTieniRef(){if(adsRef){try{sessionStorage.setItem('be-oppref',adsRef)}catch(e){}}}
   function adsSi(){return !!ADS_PIXEL&&!adsFuori&&adsScelta()==='1'}
+  /* per il server: un codice casuale e i riferimenti dell'annuncio. Solo se il visitatore ha accettato. Mai dati personali. */
+  function adsPerServer(){if(!adsSi())return null;var id='';try{id=(crypto.randomUUID?crypto.randomUUID():'')}catch(e){}if(!id)id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+    var o={id:id.replace(/[^A-Za-z0-9_-]/g,'').slice(0,64),url:location.origin+location.pathname},rf='',ob='';
+    try{rf=sessionStorage.getItem('be-oppref')||''}catch(e){}
+    try{ob=(document.cookie.match(/(?:^|;\s*)__obref=([^;]+)/)||[])[1]||''}catch(e){}
+    if(/^[A-Za-z0-9._~-]{1,200}$/.test(rf))o.oppref=rf;if(/^[A-Za-z0-9._~-]{1,100}$/.test(ob))o.obref=ob;return o}
   /* dopo un invio riuscito: chi ha accettato va alla pagina «Grazie»; gli altri restano dove sono */
-  function adsLead(){if(!adsSi())return false;try{sessionStorage.setItem('be-lead','1')}catch(e){return false}var rf='';try{rf=sessionStorage.getItem('be-oppref')||'';sessionStorage.removeItem('be-oppref')}catch(e){}location.href=BASE+(root.lang==='en'?'en/thank-you.html':'grazie.html')+(/^[A-Za-z0-9._~-]{1,200}$/.test(rf)?'?oppref='+rf:'');return true}
+  function adsLead(giaInviato){if(!adsSi())return false;try{if(giaInviato)sessionStorage.removeItem('be-lead');else sessionStorage.setItem('be-lead','1')}catch(e){return false}var rf='';try{rf=sessionStorage.getItem('be-oppref')||'';sessionStorage.removeItem('be-oppref')}catch(e){}location.href=BASE+(root.lang==='en'?'en/thank-you.html':'grazie.html')+(/^[A-Za-z0-9._~-]{1,200}$/.test(rf)?'?oppref='+rf:'');return true}
   (function(){
     if(!ADS_PIXEL||adsFuori)return;
     try{if(localStorage.getItem('be-noconto')==='1')return}catch(e){return}
@@ -124,8 +130,9 @@
     if(v('f-web')){st.classList.add('ok');st.textContent=T('Grazie.','Thank you.');return}
     var data={nome:v('f-nome'),email:v('f-email'),telefono:v('f-tel')||null,paese:v('f-paese')||null,tipo:v('f-tipo'),profilo:v('f-profilo')||null,progetto:v('f-progetto')||null,canale_preferito:v('f-canale')||null,fonte:v('f-fonte')||null,messaggio:v('f-msg')||null,lingua:root.lang==='en'?'en':'it',consenso_privacy:true};
     btn.disabled=true;st.textContent=T('Invio in corso…','Sending…');
+    var ap=adsPerServer();if(ap)data.ads=ap;
     fetch(MODULO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-    .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();if(adsLead())return;st.classList.add('ok');st.textContent=T('Grazie. La vostra richiesta è arrivata allo studio: vi risponderemo personalmente.','Thank you. Your enquiry has reached the studio: we will reply to you personally.')})
+    .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();if(adsLead(r.status===200))return;st.classList.add('ok');st.textContent=T('Grazie. La vostra richiesta è arrivata allo studio: vi risponderemo personalmente.','Thank you. Your enquiry has reached the studio: we will reply to you personally.')})
     .catch(function(){st.classList.add('err');st.textContent=T('Non è stato possibile inviare la richiesta. Scrivete a studio@bonomelliestate.it o su WhatsApp al +39 375 145 8440.','Your enquiry could not be sent. Please write to studio@bonomelliestate.it or on WhatsApp at +39 375 145 8440.')})
     .finally(function(){btn.disabled=false});
   });
