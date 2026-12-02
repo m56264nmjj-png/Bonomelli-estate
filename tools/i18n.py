@@ -145,6 +145,13 @@ PAGES = {
         "it_desc": "AETERNUM: poltrona scolpita in un unico blocco di travertino, con una fioriera nascosta dietro la seduta e il nome inciso e dorato. Per giardini e parchi.",
         "en_desc": "AETERNUM: an armchair carved from a single block of travertine, with a planter hidden behind the seat and a carved, gilded name. For gardens and parks.",
     },
+    "lapisilva.html": {
+        "en": "lapisilva.html",
+        "it_title": "LAPISILVA, pavimento in legno e pietra naturale su misura · Bonomelli Estate",
+        "en_title": "LAPISILVA, a bespoke wood and natural stone floor · Bonomelli Estate",
+        "it_desc": "LAPISILVA: un pavimento su misura dove alcune doghe di legno diventano listelli di pietra naturale, con linee di luce a filo. Progetto da 1.200 € a stanza.",
+        "en_desc": "LAPISILVA: a bespoke floor where some wooden planks become strips of natural stone, with flush lines of light. Design from €1,200 per room.",
+    },
     "hortus.html": {
         "en": "hortus.html",
         "it_title": "HORTUS, tavolo a colonna in travertino · Bonomelli Estate",
@@ -239,6 +246,9 @@ ATTR_EN = {
     "Principale": "Main",
     "Lingua": "Language",
     "Galleria": "Gallery",
+    "LAPISILVA, pavimento in rovere con listelli di travertino e linee di luce, la sera": "LAPISILVA, an oak floor with travertine strips and lines of light, in the evening",
+    "LAPISILVA, pavimento in legno e travertino in un salotto con camino": "LAPISILVA, a wood and travertine floor in a drawing room with a fireplace",
+    "LAPISILVA, pavimento in legno con listelli di seminato di marmo e luce": "LAPISILVA, a wooden floor with marble terrazzo strips and light",
     "Precedente": "Previous",
     "Successiva": "Next",
     "Varianti": "Variants",
