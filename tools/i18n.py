@@ -249,6 +249,7 @@ ATTR_EN = {
     "LAPISILVA, pavimento in rovere con listelli di travertino e linee di luce, la sera": "LAPISILVA, an oak floor with travertine strips and lines of light, in the evening",
     "LAPISILVA, pavimento in legno e travertino in un salotto con camino": "LAPISILVA, a wood and travertine floor in a drawing room with a fireplace",
     "LAPISILVA, pavimento in legno con listelli di seminato di marmo e luce": "LAPISILVA, a wooden floor with marble terrazzo strips and light",
+    "LAPISILVA, pavimento in legno con listelli di seminato di marmo, di giorno": "LAPISILVA, a wooden floor with marble terrazzo strips, by day",
     "Precedente": "Previous",
     "Successiva": "Next",
     "Varianti": "Variants",

@@ -184,6 +184,11 @@
     var v=t.dataset.c;document.getElementById('c1').src=BASE+'img/corolla-'+v+'-1.webp';document.getElementById('c2').src=BASE+'img/corolla-'+v+'-2.webp';
     document.getElementById('c-note').textContent=cnote[v][root.lang==='en'?1:0];
   })});
+  /* pavimento su misura: si sceglie la pietra, cambia solo l'immagine del listello (stessa stanza, stessa vista) */
+  (function(){var bt=document.querySelectorAll('#lapisilva .variants button'),im=document.getElementById('lp-img');if(!bt.length||!im)return;
+    bt.forEach(function(b){var u=BASE+'img/lapisilva-'+b.dataset.pietra+'-sera.webp';(new Image()).src=u;
+      b.addEventListener('click',function(){bt.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+        im.style.transition='opacity .25s';im.style.opacity='.35';var n=new Image();n.onload=function(){im.src=u;im.style.opacity='1'};n.src=u})})})();
   var tabs=document.querySelectorAll('#serra .variants button');
   var p=[document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')];
   var parts=['galleria','alto','dettaglio'];
