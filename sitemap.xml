@@ -190,6 +190,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/aeternum.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bonomelliestate.com/en/aeternum.html"/>
   </url>
+  <url><loc>https://bonomelliestate.com/lapisilva.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bonomelliestate.com/lapisilva.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/lapisilva.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bonomelliestate.com/en/lapisilva.html"/>
+  </url>
+  <url><loc>https://bonomelliestate.com/en/lapisilva.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bonomelliestate.com/lapisilva.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/lapisilva.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bonomelliestate.com/en/lapisilva.html"/>
+  </url>
   <url><loc>https://bonomelliestate.com/hortus.html</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://bonomelliestate.com/hortus.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bonomelliestate.com/en/hortus.html"/>
