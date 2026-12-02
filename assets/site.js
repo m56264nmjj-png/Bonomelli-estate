@@ -185,10 +185,14 @@
     document.getElementById('c-note').textContent=cnote[v][root.lang==='en'?1:0];
   })});
   /* pavimento su misura: si sceglie la pietra, cambia solo l'immagine del listello (stessa stanza, stessa vista) */
-  (function(){var bt=document.querySelectorAll('#lapisilva .variants button'),im=document.getElementById('lp-img');if(!bt.length||!im)return;
-    bt.forEach(function(b){var u=BASE+'img/lapisilva-'+b.dataset.pietra+'-sera.webp';(new Image()).src=u;
+  (function(){var bt=document.querySelectorAll('#lapisilva .variants button[data-pietra]'),ims=document.querySelectorAll('#lapisilva img[data-vista]');if(!bt.length||!ims.length)return;
+    var u=function(p,v){return BASE+'img/lapisilva-'+p+'-'+v+'.webp'};
+    bt.forEach(function(b){ims.forEach(function(im){(new Image()).src=u(b.dataset.pietra,im.dataset.vista)});
       b.addEventListener('click',function(){bt.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-        im.style.transition='opacity .25s';im.style.opacity='.35';var n=new Image();n.onload=function(){im.src=u;im.style.opacity='1'};n.src=u})})})();
+        ims.forEach(function(im){var s=u(b.dataset.pietra,im.dataset.vista);im.style.transition='opacity .25s';im.style.opacity='.35';var n=new Image();n.onload=function(){im.src=s;im.style.opacity='1'};n.src=s})})})})();
+  (function(){var bl=document.querySelectorAll('#lp-luce button'),im=document.getElementById('lp-img3');if(!bl.length||!im)return;
+    bl.forEach(function(b){var s=BASE+'img/lapisilva-luce-'+b.dataset.luce+'.webp';(new Image()).src=s;
+      b.addEventListener('click',function(){bl.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});im.src=s})})})();
   var tabs=document.querySelectorAll('#serra .variants button');
   var p=[document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')];
   var parts=['galleria','alto','dettaglio'];
