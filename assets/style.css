@@ -288,8 +288,12 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,60px);l
 @media (max-width:1240px){
   nav{display:none}
   .menu-btn{display:inline-block}
-  .nav-open nav{display:flex;position:fixed;inset:0;z-index:40;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding:calc(90px + env(safe-area-inset-top,0px)) var(--gutter) 40px;background:var(--ground)}
-  .nav-open nav a{display:block!important;font-family:var(--display);font-size:clamp(26px,7vw,40px);letter-spacing:.08em;text-transform:none;color:var(--stone)}
+  .nav-open nav{display:flex;position:fixed;inset:0;z-index:40;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:clamp(14px,3.4vh,26px);padding:calc(90px + env(safe-area-inset-top,0px)) var(--gutter) calc(40px + env(safe-area-inset-bottom,0px));background:var(--ground);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* centrato quando c'è spazio, scorrevole quando non c'è: tutte le voci restano raggiungibili */
+  .nav-open nav a:first-child{margin-top:auto}
+  .nav-open nav a:last-child{margin-bottom:auto}
+  .nav-open .ads-avviso{display:none}
+  .nav-open nav a{display:block!important;flex:none;font-family:var(--display);font-size:clamp(24px,min(7vw,6.4vh),40px);letter-spacing:.08em;text-transform:none;color:var(--stone)}
   .nav-open header{background:var(--ground)}
   .nav-open .bar{position:relative;z-index:41}
 }
