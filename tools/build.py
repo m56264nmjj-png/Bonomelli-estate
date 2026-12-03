@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Genera il sito in due lingue a partire dalle pagine bilingui in src/.
+"""Genera il sito in più lingue a partire dalle pagine bilingui in src/.
 
-    python3 tools/build.py          # scrive le pagine italiane alla radice e quelle inglesi in en/
-    python3 tools/build.py --check  # controlla che le pagine pubblicate siano aggiornate
+    python3 tools/build.py             # scrive le pagine italiane alla radice, le altre nelle cartelle di lingua
+    python3 tools/build.py --check     # controlla che le pagine pubblicate siano aggiornate
+    python3 tools/build.py --segmenti  # scrive in tools/lang/segmenti.json i testi inglesi da tradurre
+
+Le lingue oltre a italiano e inglese (tools/lingue.py) si ricavano dal testo inglese.
 
 Le pagine in src/ contengono entrambe le lingue (<span lang="it"> / <span lang="en">).
 Ogni pagina generata contiene una sola lingua, con titolo, descrizione, canonical e
@@ -19,7 +22,8 @@ from bs4 import BeautifulSoup, Comment
 from bs4.formatter import HTMLFormatter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from i18n import ATTR_EN, ORG_DESC_EN, PAGES, SAME, SITE  # noqa: E402
+from i18n import ATTR_EN, JS_EN, ORG_DESC_EN, PAGES, SAME, SITE  # noqa: E402
+from lingue import LANG_DIR, LINGUE, ORDINE, TRADOTTE, americano, dizionario, tag_di  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -39,21 +43,57 @@ class KeepOrder(HTMLFormatter):
 NOTICE = " Pagina generata da tools/build.py: modificare src/{} e rilanciare lo script. "
 
 
+def fname(lang, name):
+    return name if lang == "it" else PAGES[name]["en"]
+
+
 def url(lang, name):
     """Indirizzo pubblico di una pagina (name = nome del file sorgente)."""
-    if lang == "it":
-        return SITE if name == "index.html" else SITE + name
-    en = PAGES[name]["en"]
-    return SITE + "en/" if en == "index.html" else SITE + "en/" + en
+    f = fname(lang, name)
+    return SITE + LINGUE[lang]["dir"] + ("" if f == "index.html" else f)
 
 
 def rel(here, there, name):
     """Indirizzo relativo, da una pagina nella lingua here, della stessa pagina nella lingua there."""
-    file = name if there == "it" else PAGES[name]["en"]
-    file = "./" if file == "index.html" else file
+    f = fname(there, name)
+    f = "" if f == "index.html" else f
     if here == there:
-        return file
-    return ("en/" if there == "en" else "../") + ("" if file == "./" else file)
+        return f or "./"
+    return ("" if here == "it" else "../") + LINGUE[there]["dir"] + f or "./"
+
+
+RICHIESTI = {}  # testi inglesi chiesti dalle lingue tradotte (per --segmenti)
+
+
+def tr(lang, s, errors, dove):
+    """Traduce un testo inglese nella lingua lang."""
+    if lang in ("it", "en") or not s.strip():
+        return s
+    if lang == "en-US":
+        return americano(s)
+    RICHIESTI.setdefault(s, dove)
+    t = dizionario(lang).get(s)
+    if t is None:
+        errors.append(f"{dove}: manca la traduzione {lang} di {s[:80]!r}")
+        return s
+    if tag_di(t) != tag_di(s):
+        errors.append(f"{dove}: nella traduzione {lang} di {s[:60]!r} i tag HTML non corrispondono")
+    return t
+
+
+def tr_json(lang, data, errors, dove):
+    """Traduce i testi di un blocco JSON-LD e porta gli indirizzi nella cartella della lingua."""
+    if isinstance(data, dict):
+        return {k: (v if k.startswith("@") else tr_json(lang, v, errors, dove)) for k, v in data.items()}
+    if isinstance(data, list):
+        return [tr_json(lang, v, errors, dove) for v in data]
+    if isinstance(data, str):
+        if data.startswith(SITE + "en/"):
+            return SITE + LINGUE[lang]["dir"] + data[len(SITE + "en/"):]
+        if data.startswith(("http", "mailto:", "tel:", "+")) or data in SAME or not re.search(r"[a-z]", data):
+            return data
+        return tr(lang, data, errors, dove)
+    return data
 
 
 def version(path):
@@ -64,43 +104,79 @@ def build_page(name, lang):
     src = (SRC / name).read_text(encoding="utf-8")
     soup = BeautifulSoup(src, "html.parser")
     meta = PAGES[name]
+    srcl = "it" if lang == "it" else "en"  # lingua di partenza nelle pagine sorgente
     other = "en" if lang == "it" else "it"
+    extra = lang not in ("it", "en")
     errors = []
 
-    soup.html["lang"] = lang
+    soup.html["lang"] = LINGUE[lang]["html"]
+    if LINGUE[lang].get("rtl"):
+        soup.html["dir"] = "rtl"
 
     # 1. Tiene solo la lingua della pagina.
     for el in soup.find_all(attrs={"lang": other}):
         if el.name != "html":
             el.decompose()
     for opt in soup.find_all("option", attrs={"data-it": True}):
-        opt.string = opt["data-" + lang]
+        opt.string = tr(lang, opt["data-" + srcl], errors, name)
         del opt["data-it"]
         del opt["data-en"]
 
+    # 1b. Altre lingue: ogni testo inglese diventa il testo tradotto.
+    if extra:
+        for el in soup.find_all(attrs={"lang": "en"}):
+            if el.name == "html":
+                continue
+            if el.name == "script":
+                data = tr_json(lang, json.loads(el.string), errors, name)
+                el.string = json.dumps(data, ensure_ascii=False)
+            else:
+                src_html = el.decode_contents()
+                t = tr(lang, src_html.strip(), errors, name)
+                if t != src_html.strip():
+                    lead = src_html[: len(src_html) - len(src_html.lstrip())]
+                    trail = src_html[len(src_html.rstrip()):]
+                    el.clear()
+                    for node in list(BeautifulSoup(lead + t + trail, "html.parser").contents):
+                        el.append(node)
+            el["lang"] = LINGUE[lang]["html"]
+
     # 2. Testi alternativi delle immagini e etichette per i lettori di schermo.
-    if lang == "en":
+    if lang != "it":
         for attr in ("alt", "aria-label"):
             for el in soup.find_all(attrs={attr: True}):
                 v = el[attr]
                 if v in ATTR_EN:
-                    el[attr] = ATTR_EN[v]
+                    el[attr] = tr(lang, ATTR_EN[v], errors, name)
                 elif v not in SAME:
                     errors.append(f"{name}: manca la traduzione inglese di {attr}={v!r} in tools/i18n.py")
 
     # 3. Selettore di lingua: link alla stessa pagina nell'altra lingua.
     for box in soup.select("div.lang"):
         box.clear()
-        box["aria-label"] = "Lingua" if lang == "it" else "Language"
-        for code in ("it", "en"):
-            a = soup.new_tag("a", href=rel(lang, code, name), hreflang=code)
+        if "role" in box.attrs:
+            del box["role"]
+        box["aria-label"] = tr(lang, "Language", errors, name) if lang != "it" else "Lingua"
+        det = soup.new_tag("details")
+        summ = soup.new_tag("summary")
+        summ.string = LINGUE[lang]["sigla"]
+        det.append(summ)
+        ul = soup.new_tag("ul")
+        for code in ORDINE:
+            li = soup.new_tag("li")
+            a = soup.new_tag("a", href=rel(lang, code, name), hreflang=code, lang=LINGUE[code]["html"])
+            if LINGUE[code].get("rtl"):
+                a["dir"] = "rtl"
             if code == lang:
                 a["aria-current"] = "true"
-            a.string = code.upper()
-            box.append(a)
+            a.string = LINGUE[code]["nome"]
+            li.append(a)
+            ul.append(li)
+        det.append(ul)
+        box.append(det)
 
     # 4. Indirizzi interni e percorsi dei file per le pagine in en/.
-    if lang == "en":
+    if lang != "it":
         pattern = re.compile(r"^(" + "|".join(re.escape(p) for p in PAGES) + r")(#.*)?$")
         for el in soup.find_all(href=True):
             m = pattern.match(el["href"])
@@ -122,7 +198,8 @@ def build_page(name, lang):
 
     # 6. Intestazione: titolo, descrizione, anteprime social, canonical, hreflang.
     head = soup.head
-    title, desc = meta[lang + "_title"], meta[lang + "_desc"]
+    title = tr(lang, meta[srcl + "_title"], errors, name)
+    desc = tr(lang, meta[srcl + "_desc"], errors, name)
     head.title.string = title
 
     def set_meta(key, val, value):
@@ -136,31 +213,42 @@ def build_page(name, lang):
     set_meta("property", "og:title", title)
     set_meta("property", "og:description", desc)
     set_meta("property", "og:url", url(lang, name))
-    set_meta("property", "og:locale", "it_IT" if lang == "it" else "en_GB")
+    set_meta("property", "og:locale", LINGUE[lang]["og"])
     set_meta("property", "og:locale:alternate", "en_GB" if lang == "it" else "it_IT")
     canonical = head.find("link", rel="canonical")
     canonical["href"] = url(lang, name)
     for old in head.find_all("link", rel="alternate"):
         old.decompose()
     anchor = canonical
-    for code, href in (("it", url("it", name)), ("en", url("en", name)), ("x-default", url("en", name))):
+    for code, href in [(c, url(c, name)) for c in ORDINE] + [("x-default", url("en", name))]:
         link = soup.new_tag("link", rel="alternate", hreflang=code, href=href)
         anchor.insert_after(link)
         anchor.insert_after("\n")
         anchor = link
-    if lang == "en":
+    if lang != "it":
         for script in head.find_all("script", type="application/ld+json"):
             data = json.loads(script.string)
             if data.get("@type") == "Organization":
-                data["description"] = ORG_DESC_EN
+                data["description"] = tr(lang, ORG_DESC_EN, errors, name)
+                if data.get("url") == SITE and lang != "en":
+                    data["url"] = url(lang, "index.html")
             script.string = json.dumps(data, ensure_ascii=False)
+
+    # 6b. Testi usati dagli script del sito (moduli, avvisi), per le lingue oltre a italiano e inglese.
+    if extra:
+        for el in soup.find_all("script", src=True):
+            if el["src"].split("?")[0].endswith("assets/site.js"):
+                js = soup.new_tag("script")
+                js.string = "window.BE_TR=" + json.dumps({s: tr(lang, s, errors, name + " (script)") for s in JS_EN}, ensure_ascii=False) + ";"
+                el.insert_before(js)
+                el.insert_before("\n")
 
     # 7. Avviso per chi apre il file generato.
     for c in soup.find_all(string=lambda s: isinstance(s, Comment) and "tools/build.py" in s):
         c.extract()
     head.insert(0, Comment(NOTICE.format(name)))
 
-    leftover = soup.body.find_all(attrs={"lang": other})
+    leftover = soup.body.find_all(attrs={"lang": other}) if not extra else soup.body.find_all(attrs={"lang": ["it", "en"]})
     if leftover:
         errors.append(f"{name} ({lang}): restano elementi nell'altra lingua: {leftover[:3]}")
     return soup.decode(formatter=KeepOrder()), errors
@@ -172,9 +260,9 @@ def sitemap():
     for name in PAGES:
         if 'content="noindex"' in (SRC / name).read_text(encoding="utf-8"):
             continue
-        for lang in ("it", "en"):
+        for lang in ORDINE:
             out.append(f"  <url><loc>{url(lang, name)}</loc>")
-            for code, href in (("it", url("it", name)), ("en", url("en", name)), ("x-default", url("en", name))):
+            for code, href in [(c, url(c, name)) for c in ORDINE] + [("x-default", url("en", name))]:
                 out.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{href}"/>')
             out.append("  </url>")
     out.append("</urlset>")
@@ -183,6 +271,7 @@ def sitemap():
 
 def main():
     check = "--check" in sys.argv
+    segmenti = "--segmenti" in sys.argv
     sources = sorted(p.name for p in SRC.glob("*.html"))
     errors = [f"src/{s}: pagina senza voce in tools/i18n.py" for s in sources if s not in PAGES]
     errors += [f"tools/i18n.py: {p} non esiste in src/" for p in PAGES if p not in sources]
@@ -190,12 +279,16 @@ def main():
     for name in PAGES:
         if name not in sources:
             continue
-        for lang in ("it", "en"):
+        for lang in ORDINE:
             html, errs = build_page(name, lang)
             errors += errs
-            target = name if lang == "it" else "en/" + PAGES[name]["en"]
-            outputs[target] = html
+            outputs[LINGUE[lang]["dir"] + fname(lang, name)] = html
     outputs["sitemap.xml"] = sitemap()
+    if segmenti:
+        LANG_DIR.mkdir(exist_ok=True)
+        (LANG_DIR / "segmenti.json").write_text(json.dumps(RICHIESTI, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Scritti {len(RICHIESTI)} testi da tradurre in tools/lang/segmenti.json")
+        return
     if errors:
         print("\n".join(errors))
         sys.exit(1)

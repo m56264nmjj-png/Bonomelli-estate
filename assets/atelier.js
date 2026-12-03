@@ -12,7 +12,7 @@
 
   function $(id){return document.getElementById(id)}
   function all(sel,scope){return Array.prototype.slice.call((scope||at).querySelectorAll(sel))}
-  function lang(){return root.lang==='en'?'en':'it'}
+  function lang(){return root.lang||'it'}
   function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   function load(){try{var d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(d&&typeof d==='object'){for(var k in S){if(Object.prototype.hasOwnProperty.call(d,k)&&typeof d[k]===typeof S[k]||(d[k]===null||typeof d[k]==='string')&&(S[k]===null))S[k]=d[k]}}}catch(e){}}
   function msgNode(k){var m=at.querySelector('#at-msgs [data-msg="'+k+'"]');var s=document.createElement('span');if(m)all('*',m).length?all(':scope > *',m).forEach(function(c){s.appendChild(c.cloneNode(true))}):s.textContent=m.textContent;return s}
@@ -94,7 +94,7 @@
     fill('at-s-uso',u);
   }
   function num(v){v=String(v||'').trim().replace(',','.');if(!/^\d{1,3}(\.\d{1,2})?$/.test(v))return null;var n=parseFloat(v);return n>0?n:null}
-  function fmt(n){return lang()==='en'?String(n):String(n).replace('.',',')}
+  function fmt(n){return /^en/.test(lang())?String(n):String(n).replace('.',',')}
   function badNum(v){return String(v||'').trim()!==''&&num(v)===null}
 
   function ok(n){
