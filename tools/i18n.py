@@ -86,8 +86,8 @@ PAGES = {
         "en": "stone-furniture.html",
         "it_title": "Arredi in travertino massello: sedute, tavoli e librerie in pietra · Bonomelli Estate",
         "en_title": "Solid travertine furniture: stone seating, tables and bookcases · Bonomelli Estate",
-        "it_desc": "Arredi in travertino massello: le sedute SAXUM, CULLAE, ONDUUM e AETERNUM, i tavoli CONVIVIO, HORTUS e LYMPHA e le librerie AETHER con vetro temperato scorrevole e luce LED.",
-        "en_desc": "Solid travertine furniture: SAXUM, CULLAE, ONDUUM and AETERNUM seating, the CONVIVIO, HORTUS and LYMPHA tables and the AETHER bookcases with sliding tempered glass and LED light.",
+        "it_desc": "Arredi in travertino massello: le sedute SAXUM, CULLAE, ONDUUM e AETERNUM, i tavoli CONVIVIO, HORTUS e LYMPHA e AETHER, la prima libreria outdoor.",
+        "en_desc": "Solid travertine furniture: SAXUM, CULLAE, ONDUUM and AETERNUM seating, the CONVIVIO, HORTUS and LYMPHA tables and AETHER, the first outdoor bookcase.",
     },
     "convivio.html": {
         "en": "convivio.html",
@@ -140,10 +140,10 @@ PAGES = {
     },
     "aether.html": {
         "en": "aether.html",
-        "it_title": "AETHER, librerie in travertino e vetro · Bonomelli Estate",
-        "en_title": "AETHER, travertine and glass bookcases · Bonomelli Estate",
-        "it_desc": "AETHER: tre librerie in travertino con ante scorrevoli in vetro temperato, profili in bronzo e luce LED calda. Versioni Lesene, Colonnato ed Essenziale.",
-        "en_desc": "AETHER: three travertine bookcases with sliding tempered-glass doors, bronze frames and warm LED light. Pilasters, Colonnade and Essential versions.",
+        "it_title": "AETHER, la prima libreria outdoor · Bonomelli Estate",
+        "en_title": "AETHER, the first outdoor bookcase · Bonomelli Estate",
+        "it_desc": "AETHER, la prima libreria outdoor: in travertino, anticondensa, resistente alle intemperie e antiribaltamento. Per terrazzi coperti e porticati.",
+        "en_desc": "AETHER, the first outdoor bookcase: travertine, anti-condensation, weather-resistant and anti-tip. For covered terraces and porticoes.",
     },
     "aeternum.html": {
         "en": "aeternum.html",
