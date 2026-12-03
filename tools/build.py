@@ -164,7 +164,7 @@ def build_page(name, lang):
         ul = soup.new_tag("ul")
         for code in ORDINE:
             li = soup.new_tag("li")
-            a = soup.new_tag("a", href=rel(lang, code, name), hreflang=code, lang=LINGUE[code]["html"])
+            a = soup.new_tag("a", href=rel(lang, code, name), hreflang=code, lang={"it": "it-IT", "en": "en-GB"}.get(code, LINGUE[code]["html"]))
             if LINGUE[code].get("rtl"):
                 a["dir"] = "rtl"
             if code == lang:

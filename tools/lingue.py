@@ -17,10 +17,13 @@ LINGUE = {
     "fr": {"dir": "fr/", "html": "fr", "og": "fr_FR", "nome": "Français", "sigla": "FR"},
     "de": {"dir": "de/", "html": "de", "og": "de_DE", "nome": "Deutsch", "sigla": "DE"},
     "es": {"dir": "es/", "html": "es", "og": "es_ES", "nome": "Español", "sigla": "ES"},
+    "no": {"dir": "no/", "html": "nb", "og": "nb_NO", "nome": "Norsk", "sigla": "NO"},
+    "sv": {"dir": "sv/", "html": "sv", "og": "sv_SE", "nome": "Svenska", "sigla": "SV"},
+    "fi": {"dir": "fi/", "html": "fi", "og": "fi_FI", "nome": "Suomi", "sigla": "FI"},
     "ar": {"dir": "ar/", "html": "ar", "og": "ar_AE", "nome": "العربية", "sigla": "AR", "rtl": True},
 }
 ORDINE = list(LINGUE)
-TRADOTTE = ("fr", "de", "es", "ar")  # lingue con un file di traduzioni
+TRADOTTE = ("fr", "de", "es", "no", "sv", "fi", "ar")  # lingue con un file di traduzioni
 
 # Ortografia britannica -> americana (solo parole intere, solo nel testo, mai negli indirizzi).
 US = {

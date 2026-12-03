@@ -168,7 +168,7 @@
       categoria:S.cat,opera:w?w.getAttribute('data-v'):null,materiali:m,
       configurazione:configBtn()?S.config:null,
       larghezza_m:S.unknown?null:num(S.w),lunghezza_m:S.unknown?null:num(S.l),
-      uso:uso,messaggio:g('at-msg')||null,lingua:lang()
+      uso:uso,messaggio:g('at-msg')||null,lingua:lang()==='nb'?'no':lang()
     };
   }
   form.addEventListener('submit',function(e){

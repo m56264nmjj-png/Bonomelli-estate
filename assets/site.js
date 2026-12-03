@@ -5,8 +5,8 @@
   var BASE=(document.currentScript&&document.currentScript.src||'').replace(/assets\/site\.js(\?.*)?$/,'');
   root.classList.add('js');
   /* lingue: italiano e inglese sono nelle pagine; per le altre i testi degli script arrivano in window.BE_TR */
-  var LG=root.lang||'it',TR=window.BE_TR||{};
-  var LDIR={'it':'','en':'en/','en-US':'us/','fr':'fr/','de':'de/','es':'es/','ar':'ar/'};
+  var LG=root.lang==='nb'?'no':(root.lang||'it'),TR=window.BE_TR||{};
+  var LDIR={'it':'','en':'en/','en-US':'us/','fr':'fr/','de':'de/','es':'es/','no':'no/','sv':'sv/','fi':'fi/','ar':'ar/'};
   function TX(it,en){return LG==='it'?it:(TR[en]||en)}
   function PG(it,en){return BASE+(LDIR[LG]||'')+(LG==='it'?it:en)}
   /* primo arrivo: si apre da sola la lingua del telefono o del computer, se il sito ce l'ha (una volta sola; mai per i motori di ricerca) */
@@ -17,7 +17,7 @@
     var scelta=null;
     for(var i=0;i<ls.length&&!scelta;i++){var l=ls[i];
       if(l.indexOf('it')===0)scelta='it';else if(l==='en-us')scelta='en-US';else if(l.indexOf('en')===0)scelta='en';
-      else{var b=l.split('-')[0];if(LDIR[b]!==undefined&&b!=='en'&&b!=='it')scelta=b}}
+      else{var b=l.split('-')[0];if(b==='nb'||b==='nn')b='no';if(LDIR[b]!==undefined&&b!=='en'&&b!=='it')scelta=b}}
     try{localStorage.setItem('be-lingua','auto:'+(scelta||'-'))}catch(e){}
     if(!scelta||scelta===LG)return;
     var alt=document.querySelector('link[rel="alternate"][hreflang="'+scelta+'"]');
