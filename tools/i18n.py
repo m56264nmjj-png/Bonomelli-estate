@@ -337,3 +337,23 @@ SAME = {
     "Pavilion Magnolia", "Pavilion Air Frais", "Pavilion D’Hier", "Pavilion Forestier",
     "Pavilion Rome", "",
 }
+
+
+# Testi inglesi usati dagli script del sito (assets/site.js): per le lingue tradotte la build li mette in window.BE_TR.
+JS_EN = [
+    "Advertising measurement",
+    "We would like to measure whether our advertising works, using a tool provided by OpenAI. Nothing is activated without your consent.",
+    "Details", "Decline", "Accept",
+    "Please complete the marked fields: name, a valid email, request type and privacy consent.",
+    "Thank you.", "Sending…",
+    "Thank you. Your enquiry has reached the studio: we will reply to you personally.",
+    "Your enquiry could not be sent. Please write to studio@bonomelliestate.it or on WhatsApp at +39 375 145 8440.",
+    "No reviews published yet. You can be the first to leave one.",
+    "review", "reviews", "Reviews cannot be loaded right now.",
+    "Please add your name, a review of at least 10 characters and your consent.",
+    "Thank you! Your review has arrived: it will appear once Brenda has read it.",
+    "It could not be sent. Please try again shortly (links are not allowed in the text).",
+    "The seat rests on a stone ring, like a flower on its vase.",
+    "Stone wraps the seat like a chalice; the back petals are rounded.",
+    "The same stone shell, with slimmer, pointed back petals.",
+]

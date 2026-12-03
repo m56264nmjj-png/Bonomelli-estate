@@ -4,24 +4,30 @@
   /* site root, from this script's own address (pages live at / and /en/) */
   var BASE=(document.currentScript&&document.currentScript.src||'').replace(/assets\/site\.js(\?.*)?$/,'');
   root.classList.add('js');
-  /* visitatori dall'estero: sulle pagine italiane, chi ha il telefono o il computer in un'altra lingua vede un invito alla versione inglese (nessun reindirizzamento automatico) */
-  (function(){
-    if(root.lang!=='it')return;
-    try{if(localStorage.getItem('be-lingua'))return}catch(e){}
+  /* lingue: italiano e inglese sono nelle pagine; per le altre i testi degli script arrivano in window.BE_TR */
+  var LG=root.lang==='nb'?'no':(root.lang||'it'),TR=window.BE_TR||{};
+  var LDIR={'it':'','en':'en/','en-US':'us/','fr':'fr/','de':'de/','es':'es/','no':'no/','sv':'sv/','fi':'fi/','ar':'ar/'};
+  function TX(it,en){return LG==='it'?it:(TR[en]||en)}
+  function PG(it,en){return BASE+(LDIR[LG]||'')+(LG==='it'?it:en)}
+  /* primo arrivo: si apre da sola la lingua del telefono o del computer, se il sito ce l'ha (una volta sola; mai per i motori di ricerca) */
+  if((function(){
+    try{if(localStorage.getItem('be-lingua'))return}catch(e){return}
+    if(/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embedly|whatsapp|telegram|headless/i.test(navigator.userAgent||''))return;
     var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(l){return String(l).toLowerCase()});
-    if(!ls[0]||ls.some(function(l){return l.indexOf('it')===0}))return;
-    var en=document.querySelector('link[rel="alternate"][hreflang="en"]');if(!en)return;
-    var d=document.createElement('div');d.className='lingua-avviso';d.setAttribute('lang','en-GB');d.setAttribute('role','region');d.setAttribute('aria-label','Language');
-    d.innerHTML='<a class="lingua-vai" hreflang="en"></a><button type="button" aria-label="Stay on the Italian version">✕</button>';
-    var a=d.querySelector('a');a.href=en.getAttribute('href');a.textContent='View this site in English →';
-    function scegli(v){try{localStorage.setItem('be-lingua',v)}catch(e){}}
-    a.addEventListener('click',function(){scegli('en')});
-    d.querySelector('button').addEventListener('click',function(){scegli('it');d.remove()});
-    function metti(){document.body.appendChild(d)}
-    if(document.body)metti();else document.addEventListener('DOMContentLoaded',metti);
-  })();
-  /* chi sceglie una lingua dai pulsanti IT / EN non vede più l'invito */
+    var scelta=null;
+    for(var i=0;i<ls.length&&!scelta;i++){var l=ls[i];
+      if(l.indexOf('it')===0)scelta='it';else if(l==='en-us')scelta='en-US';else if(l.indexOf('en')===0)scelta='en';
+      else{var b=l.split('-')[0];if(b==='nb'||b==='nn')b='no';if(LDIR[b]!==undefined&&b!=='en'&&b!=='it')scelta=b}}
+    try{localStorage.setItem('be-lingua','auto:'+(scelta||'-'))}catch(e){}
+    if(!scelta||scelta===LG)return;
+    var alt=document.querySelector('link[rel="alternate"][hreflang="'+scelta+'"]');
+    if(!alt)return;
+    location.replace(alt.getAttribute('href')+location.search+location.hash);return true;
+  })())return;
+  /* chi sceglie una lingua dal selettore non viene più spostato */
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.lang a[hreflang]');if(l)try{localStorage.setItem('be-lingua',l.getAttribute('hreflang'))}catch(x){}});
+  /* il selettore si chiude toccando fuori */
+  document.addEventListener('click',function(e){document.querySelectorAll('.lang details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
   /* contatore delle visite: nessun cookie, nessuna chiave; Brenda (JARVIS su questo dispositivo) non viene contata */
   (function(){
     var CT='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/contatore';
@@ -113,16 +119,16 @@
   /* Private Atelier: qui il pixel non entra mai. Dopo l'invio avvisa solo il nostro server, e solo se il visitatore ha accettato altrove. */
   window.beAdsAtelier=function(){return adsPerServer('atelier')};
   /* dopo un invio riuscito: chi ha accettato va alla pagina «Grazie»; gli altri restano dove sono */
-  function adsLead(giaInviato){if(!adsSi())return false;try{if(giaInviato)sessionStorage.removeItem('be-lead');else sessionStorage.setItem('be-lead','1')}catch(e){return false}var rf='';try{rf=sessionStorage.getItem('be-oppref')||'';sessionStorage.removeItem('be-oppref')}catch(e){}location.href=BASE+(root.lang==='en'?'en/thank-you.html':'grazie.html')+(/^[A-Za-z0-9._~-]{1,200}$/.test(rf)?'?oppref='+rf:'');return true}
+  function adsLead(giaInviato){if(!adsSi())return false;try{if(giaInviato)sessionStorage.removeItem('be-lead');else sessionStorage.setItem('be-lead','1')}catch(e){return false}var rf='';try{rf=sessionStorage.getItem('be-oppref')||'';sessionStorage.removeItem('be-oppref')}catch(e){}location.href=PG('grazie.html','thank-you.html')+(/^[A-Za-z0-9._~-]{1,200}$/.test(rf)?'?oppref='+rf:'');return true}
   (function(){
     if(!ADS_PIXEL||adsFuori)return;
     try{if(localStorage.getItem('be-noconto')==='1')return}catch(e){return}
     if(adsScelta()==='1'){adsTieniRef();if(!adsCampi){adsCarica();try{if(sessionStorage.getItem('be-lead')==='1'){sessionStorage.removeItem('be-lead');window.oaiq('measure','lead_created',{type:'customer_action'})}}catch(e){}}return}
     if(adsScelta()==='0')return;
-    var en=root.lang==='en',b=document.createElement('div');
-    b.className='ads-avviso';b.setAttribute('role','dialog');b.setAttribute('aria-label',en?'Advertising measurement':'Misurazione degli annunci');
-    b.innerHTML='<p>'+(en?'We would like to measure whether our advertising works, using a tool provided by OpenAI. Nothing is activated without your consent. ':'Vorremmo misurare se la nostra pubblicità funziona, con uno strumento di OpenAI. Senza il vostro consenso non si attiva nulla. ')+
-      '<a href="'+BASE+(en?'en/privacy.html':'privacy.html')+'">'+(en?'Details':'Dettagli')+'</a></p><div><button type="button" data-ads="0">'+(en?'Decline':'Rifiuto')+'</button><button type="button" data-ads="1">'+(en?'Accept':'Accetto')+'</button></div>';
+    var b=document.createElement('div');
+    b.className='ads-avviso';b.setAttribute('role','dialog');b.setAttribute('aria-label',TX('Misurazione degli annunci','Advertising measurement'));
+    b.innerHTML='<p>'+TX('Vorremmo misurare se la nostra pubblicità funziona, con uno strumento di OpenAI. Senza il vostro consenso non si attiva nulla.','We would like to measure whether our advertising works, using a tool provided by OpenAI. Nothing is activated without your consent.')+' '+
+      '<a href="'+PG('privacy.html','privacy.html')+'">'+TX('Dettagli','Details')+'</a></p><div><button type="button" data-ads="0">'+TX('Rifiuto','Decline')+'</button><button type="button" data-ads="1">'+TX('Accetto','Accept')+'</button></div>';
     b.addEventListener('click',function(e){var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-ads');if(v===null||v===undefined)return;
       try{localStorage.setItem('be-ads',v)}catch(x){}b.remove();if(v==='1'){adsTieniRef();if(!adsCampi)adsCarica()}});
     document.body.appendChild(b);
@@ -140,7 +146,7 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('nav-open')){root.classList.remove('nav-open');mb.setAttribute('aria-expanded','false');document.body.style.overflow=''}});}
   var form=document.getElementById('enq'),st=document.getElementById('f-status'),btn=document.getElementById('f-send');
   if(form){
-  function T(it,en){return root.lang==='en'?en:it}
+  function T(it,en){return TX(it,en)}
   form.addEventListener('submit',function(e){
     e.preventDefault();st.className='f-msg';st.textContent='';
     var v=function(id){return document.getElementById(id).value.trim()};
@@ -148,7 +154,7 @@
     [['f-nome',v('f-nome').length>=2],['f-email',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))],['f-tipo',!!v('f-tipo')],['f-privacy',document.getElementById('f-privacy').checked]].forEach(function(c){document.getElementById(c[0]).setAttribute('aria-invalid',c[1]?'false':'true');if(!c[1])bad.push(c[0])});
     if(bad.length){st.classList.add('err');st.textContent=T('Completate i campi segnati: nome, email valida, tipo di richiesta e consenso privacy.','Please complete the marked fields: name, a valid email, request type and privacy consent.');document.getElementById(bad[0]).focus();return}
     if(v('f-web')){st.classList.add('ok');st.textContent=T('Grazie.','Thank you.');return}
-    var data={nome:v('f-nome'),email:v('f-email'),telefono:v('f-tel')||null,paese:v('f-paese')||null,tipo:v('f-tipo'),profilo:v('f-profilo')||null,progetto:v('f-progetto')||null,canale_preferito:v('f-canale')||null,fonte:v('f-fonte')||null,messaggio:v('f-msg')||null,lingua:root.lang==='en'?'en':'it',consenso_privacy:true};
+    var data={nome:v('f-nome'),email:v('f-email'),telefono:v('f-tel')||null,paese:v('f-paese')||null,tipo:v('f-tipo'),profilo:v('f-profilo')||null,progetto:v('f-progetto')||null,canale_preferito:v('f-canale')||null,fonte:v('f-fonte')||null,messaggio:v('f-msg')||null,lingua:LG,consenso_privacy:true};
     btn.disabled=true;st.textContent=T('Invio in corso…','Sending…');
     var ap=adsPerServer();if(ap)data.ads=ap;
     fetch(MODULO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
@@ -164,13 +170,13 @@
   var rf=document.getElementById('rec-form');
   if(rf){
     var RC='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/recensioni',rl=document.getElementById('rec-list');
-    var R=function(it,en){return root.lang==='en'?en:it};
+    var R=TX;
     var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
     fetch(RC).then(function(x){return x.json()}).then(function(a){
       if(!a.length){rl.innerHTML='<p class="vnote">'+R('Ancora nessuna recensione pubblicata. Potete essere i primi a lasciarne una.','No reviews published yet. You can be the first to leave one.')+'</p>';return}
       var media=a.reduce(function(s,x){return s+x.voto},0)/a.length;
-      rl.innerHTML='<p class="eyebrow">'+'★'.repeat(Math.round(media))+'☆'.repeat(5-Math.round(media))+' · '+media.toFixed(1).replace('.',root.lang==='en'?'.':',')+'/5 · '+a.length+' '+R(a.length===1?'recensione':'recensioni',a.length===1?'review':'reviews')+'</p>'+a.map(function(x){
-        var d=new Date(x.creato_at).toLocaleDateString(root.lang==='en'?'en-GB':'it-IT',{month:'long',year:'numeric'});
+      rl.innerHTML='<p class="eyebrow">'+'★'.repeat(Math.round(media))+'☆'.repeat(5-Math.round(media))+' · '+media.toFixed(1).replace('.',/^en/.test(LG)?'.':',')+'/5 · '+a.length+' '+R(a.length===1?'recensione':'recensioni',a.length===1?'review':'reviews')+'</p>'+a.map(function(x){
+        var d=new Date(x.creato_at).toLocaleDateString(LG==='en'?'en-GB':(LG==='it'?'it-IT':LG),{month:'long',year:'numeric'});
         return '<blockquote class="rev"><p>'+'★'.repeat(x.voto)+'☆'.repeat(5-x.voto)+'</p><p>'+esc(x.testo)+'</p><footer>— '+esc(x.nome)+(x.citta?', '+esc(x.citta):'')+(x.pezzo?' · '+esc(x.pezzo):'')+' · '+d+'</footer></blockquote>'}).join('');
     }).catch(function(){rl.innerHTML='<p class="vnote">'+R('Non riesco a caricare le recensioni adesso.','Reviews cannot be loaded right now.')+'</p>'});
     rf.addEventListener('submit',function(e){
@@ -178,7 +184,7 @@
       var g=function(id){return document.getElementById(id).value.trim()};
       if(g('r-nome').length<2||g('r-testo').length<10||!document.getElementById('r-consenso').checked){st.classList.add('err');st.textContent=R('Scrivete nome, una recensione di almeno 10 caratteri e date il consenso.','Please add your name, a review of at least 10 characters and your consent.');return}
       b.disabled=true;st.textContent=R('Invio…','Sending…');
-      fetch(RC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:g('r-nome'),citta:g('r-citta'),voto:+g('r-voto'),pezzo:g('r-pezzo'),testo:g('r-testo'),web:g('r-web'),consenso:true,lingua:root.lang==='en'?'en':'it'})})
+      fetch(RC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:g('r-nome'),citta:g('r-citta'),voto:+g('r-voto'),pezzo:g('r-pezzo'),testo:g('r-testo'),web:g('r-web'),consenso:true,lingua:LG})})
       .then(function(x){if(!x.ok)throw new Error(x.status);rf.reset();st.classList.add('ok');st.textContent=R('Grazie! La vostra recensione è arrivata: comparirà dopo la lettura di Brenda.','Thank you! Your review has arrived: it will appear once Brenda has read it.')})
       .catch(function(){st.classList.add('err');st.textContent=R('Non è stato possibile inviarla. Riprovate tra poco (i link nel testo non sono ammessi).','It could not be sent. Please try again shortly (links are not allowed in the text).')})
       .finally(function(){b.disabled=false});
@@ -202,7 +208,7 @@
   ct.forEach(function(t){t.addEventListener('click',function(){
     ct.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
     var v=t.dataset.c;document.getElementById('c1').src=BASE+'img/corolla-'+v+'-1.webp';document.getElementById('c2').src=BASE+'img/corolla-'+v+'-2.webp';
-    document.getElementById('c-note').textContent=cnote[v][root.lang==='en'?1:0];
+    document.getElementById('c-note').textContent=TX(cnote[v][0],cnote[v][1]);
   })});
   /* pavimento su misura: si sceglie la pietra, cambia solo l'immagine del listello (stessa stanza, stessa vista) */
   (function(){var im=document.getElementById('lp-img'),box=document.getElementById('lapisilva');if(!im||!box)return;
