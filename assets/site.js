@@ -4,6 +4,24 @@
   /* site root, from this script's own address (pages live at / and /en/) */
   var BASE=(document.currentScript&&document.currentScript.src||'').replace(/assets\/site\.js(\?.*)?$/,'');
   root.classList.add('js');
+  /* visitatori dall'estero: sulle pagine italiane, chi ha il telefono o il computer in un'altra lingua vede un invito alla versione inglese (nessun reindirizzamento automatico) */
+  (function(){
+    if(root.lang!=='it')return;
+    try{if(localStorage.getItem('be-lingua'))return}catch(e){}
+    var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(l){return String(l).toLowerCase()});
+    if(!ls[0]||ls.some(function(l){return l.indexOf('it')===0}))return;
+    var en=document.querySelector('link[rel="alternate"][hreflang="en"]');if(!en)return;
+    var d=document.createElement('div');d.className='lingua-avviso';d.setAttribute('lang','en-GB');d.setAttribute('role','region');d.setAttribute('aria-label','Language');
+    d.innerHTML='<a class="lingua-vai" hreflang="en"></a><button type="button" aria-label="Stay on the Italian version">✕</button>';
+    var a=d.querySelector('a');a.href=en.getAttribute('href');a.textContent='View this site in English →';
+    function scegli(v){try{localStorage.setItem('be-lingua',v)}catch(e){}}
+    a.addEventListener('click',function(){scegli('en')});
+    d.querySelector('button').addEventListener('click',function(){scegli('it');d.remove()});
+    function metti(){document.body.appendChild(d)}
+    if(document.body)metti();else document.addEventListener('DOMContentLoaded',metti);
+  })();
+  /* chi sceglie una lingua dai pulsanti IT / EN non vede più l'invito */
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.lang a[hreflang]');if(l)try{localStorage.setItem('be-lingua',l.getAttribute('hreflang'))}catch(x){}});
   /* contatore delle visite: nessun cookie, nessuna chiave; Brenda (JARVIS su questo dispositivo) non viene contata */
   (function(){
     var CT='https://klxcmojwmjilklfoqzhp.supabase.co/functions/v1/contatore';
