@@ -87,11 +87,13 @@
   function adsTieniRef(){if(adsRef){try{sessionStorage.setItem('be-oppref',adsRef)}catch(e){}}}
   function adsSi(){return !!ADS_PIXEL&&!adsFuori&&adsScelta()==='1'}
   /* per il server: un codice casuale e i riferimenti dell'annuncio. Solo se il visitatore ha accettato. Mai dati personali. */
-  function adsPerServer(){if(!adsSi())return null;var id='';try{id=(crypto.randomUUID?crypto.randomUUID():'')}catch(e){}if(!id)id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+  function adsPerServer(dove){if(!(dove==='atelier'?(!!ADS_PIXEL&&adsScelta()==='1'):adsSi()))return null;var id='';try{id=(crypto.randomUUID?crypto.randomUUID():'')}catch(e){}if(!id)id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
     var o={id:id.replace(/[^A-Za-z0-9_-]/g,'').slice(0,64),url:location.origin+location.pathname},rf='',ob='';
     try{rf=sessionStorage.getItem('be-oppref')||''}catch(e){}
     try{ob=(document.cookie.match(/(?:^|;\s*)__obref=([^;]+)/)||[])[1]||''}catch(e){}
     if(/^[A-Za-z0-9._~-]{1,200}$/.test(rf))o.oppref=rf;if(/^[A-Za-z0-9._~-]{1,100}$/.test(ob))o.obref=ob;return o}
+  /* Private Atelier: qui il pixel non entra mai. Dopo l'invio avvisa solo il nostro server, e solo se il visitatore ha accettato altrove. */
+  window.beAdsAtelier=function(){return adsPerServer('atelier')};
   /* dopo un invio riuscito: chi ha accettato va alla pagina «Grazie»; gli altri restano dove sono */
   function adsLead(giaInviato){if(!adsSi())return false;try{if(giaInviato)sessionStorage.removeItem('be-lead');else sessionStorage.setItem('be-lead','1')}catch(e){return false}var rf='';try{rf=sessionStorage.getItem('be-oppref')||'';sessionStorage.removeItem('be-oppref')}catch(e){}location.href=BASE+(root.lang==='en'?'en/thank-you.html':'grazie.html')+(/^[A-Za-z0-9._~-]{1,200}$/.test(rf)?'?oppref='+rf:'');return true}
   (function(){
