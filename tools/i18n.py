@@ -86,8 +86,8 @@ PAGES = {
         "en": "stone-furniture.html",
         "it_title": "Arredi in travertino massello: sedute, tavoli e librerie in pietra · Bonomelli Estate",
         "en_title": "Solid travertine furniture: stone seating, tables and bookcases · Bonomelli Estate",
-        "it_desc": "Arredi in travertino massello: le sedute SAXUM, CULLAE, ONDUUM e AETERNUM, i tavoli CONVIVIO, HORTUS e LYMPHA e le librerie AETHER con vetro temperato scorrevole e luce LED.",
-        "en_desc": "Solid travertine furniture: SAXUM, CULLAE, ONDUUM and AETERNUM seating, the CONVIVIO, HORTUS and LYMPHA tables and the AETHER bookcases with sliding tempered glass and LED light.",
+        "it_desc": "Arredi in travertino massello: le sedute SAXUM, CULLAE, ONDUUM e AETERNUM, i tavoli CONVIVIO, HORTUS e LYMPHA e le librerie AETHER per l'esterno, con vetro scorrevole a triplo strato e luce LED.",
+        "en_desc": "Solid travertine furniture: SAXUM, CULLAE, ONDUUM and AETERNUM seating, the CONVIVIO, HORTUS and LYMPHA tables and the AETHER outdoor bookcases with sliding triple-layer glass and LED light.",
     },
     "convivio.html": {
         "en": "convivio.html",
@@ -140,10 +140,10 @@ PAGES = {
     },
     "aether.html": {
         "en": "aether.html",
-        "it_title": "AETHER, librerie in travertino e vetro · Bonomelli Estate",
-        "en_title": "AETHER, travertine and glass bookcases · Bonomelli Estate",
-        "it_desc": "AETHER: tre librerie in travertino con ante scorrevoli in vetro temperato, profili in bronzo e luce LED calda. Versioni Lesene, Colonnato ed Essenziale.",
-        "en_desc": "AETHER: three travertine bookcases with sliding tempered-glass doors, bronze frames and warm LED light. Pilasters, Colonnade and Essential versions.",
+        "it_title": "AETHER, librerie in pietra per l'esterno · Bonomelli Estate",
+        "en_title": "AETHER, outdoor stone bookcases · Bonomelli Estate",
+        "it_desc": "AETHER: librerie in travertino per terrazzi e porticati, con ante scorrevoli in vetro a triplo strato, profili in bronzo e luce LED sopra ogni ripiano. Versioni Lesene, Colonnato ed Essenziale.",
+        "en_desc": "AETHER: travertine bookcases for terraces and porticoes, with sliding triple-layer glass doors, bronze frames and LED light above every shelf. Pilasters, Colonnade and Essential versions.",
     },
     "aeternum.html": {
         "en": "aeternum.html",
