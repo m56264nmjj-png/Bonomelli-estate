@@ -22,6 +22,8 @@
     if(!scelta||scelta===LG)return;
     var alt=document.querySelector('link[rel="alternate"][hreflang="'+scelta+'"]');
     if(!alt)return;
+    /* la provenienza vera (annuncio, ChatGPT, YouTube…) si conserva oltre il cambio di lingua */
+    try{var q0=location.search.match(/[?&]utm_source=([^&]+)/),pv=q0?decodeURIComponent(q0[1]):(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'diretto');sessionStorage.setItem('be-prov',pv)}catch(e){}
     location.replace(alt.getAttribute('href')+location.search+location.hash);return true;
   })())return;
   /* chi sceglie una lingua dal selettore non viene più spostato */
@@ -34,7 +36,8 @@
     try{if(localStorage.getItem('be-noconto')==='1')return}catch(e){}
     var s;try{s=sessionStorage.getItem('be-s');if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('be-s',s)}}catch(e){s=Math.random().toString(36).slice(2)+Date.now().toString(36)}
     var r='diretto',q=location.search.match(/[?&]utm_source=([^&]+)/);
-    if(q)r=decodeURIComponent(q[1]);else if(document.referrer){try{var h=new URL(document.referrer).hostname.replace(/^www\./,'');r=h==='bonomelliestate.com'?'sito':h}catch(e){}}
+    var pv0=null;try{pv0=sessionStorage.getItem('be-prov');if(pv0)sessionStorage.removeItem('be-prov')}catch(e){}
+    if(pv0)r=pv0;else if(q)r=decodeURIComponent(q[1]);else if(document.referrer){try{var h=new URL(document.referrer).hostname.replace(/^www\./,'');r=h==='bonomelliestate.com'?'sito':h}catch(e){}}
     function send(b){return fetch(CT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true})}
     send({e:'vista',s:s,p:location.pathname,t:document.title,l:root.lang||'it',r:r}).then(function(x){return x.ok&&x.status===200?x.json():null}).then(function(d){
       if(!d||!d.id)return;var n=0;
